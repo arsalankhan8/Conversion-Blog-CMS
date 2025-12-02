@@ -1,0 +1,23 @@
+# Node dependencies
+/node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# React build output
+/client/build/
+
+# Optional: editor/IDE settings
+.vscode/
+.idea/
+
+# Node modules
+/cms-backend/node_modules/
+/cms-frontend/node_modules/
+/cms-frontend/dist/
