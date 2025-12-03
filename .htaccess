@@ -2,8 +2,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Serve existing files/directories normally
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
 
-  RewriteRule . /index.html [L]
+  # Redirect all other requests to index.html
+  RewriteRule ^ index.html [L]
 </IfModule>
