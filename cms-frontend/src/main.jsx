@@ -3,9 +3,9 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./styles.css";
 import App from "./App";
-import Login from "./pages/Login";
+import Login from "./Pages/Login";
 import Dashboard from "./Pages/Dashboard";
-import Editor from "./pages/Editor";
+import Editor from "./Pages/Editor";
 
 function RequireAuth({ children }) {
   const token = localStorage.getItem("token");
