@@ -20,4 +20,4 @@ Thumbs.db
 # Node modules
 /cms-backend/node_modules/
 /cms-frontend/node_modules/
-/cms-frontend/dist/
+# /cms-frontend/dist/
