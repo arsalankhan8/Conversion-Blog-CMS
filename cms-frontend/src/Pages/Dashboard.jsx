@@ -14,10 +14,14 @@ export default function Dashboard(){
     setLoading(true);
     try {
       const res = await api.get("/posts");
-      setPosts(res.data);
-    } catch(err) {
+      const data = Array.isArray(res.data) ? res.data : [];
+      setPosts(data);
+    } catch (err) {
       console.error(err);
-    } finally { setLoading(false); }
+      setPosts([]); // optional: ensure it's always an array
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(()=>{ fetchPosts(); }, []);
@@ -45,7 +49,9 @@ export default function Dashboard(){
 
       {loading ? <div>Loading...</div> : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {posts.map(p => <PostCard key={p._id} post={p} onDelete={confirmDelete} />)}
+          {Array.isArray(posts) && posts.map(p => (
+            <PostCard key={p._id} post={p} onDelete={confirmDelete} />
+          ))}
         </div>
       )}
 
