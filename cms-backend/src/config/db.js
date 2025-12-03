@@ -16,10 +16,7 @@ const connectDB = async () => {
     const uri = resolveMongoUri();
     if (!uri) throw new Error("Mongo URI is not defined in environment variables.");
     console.log("Connecting to MongoDB:", NODE_ENV === "production" ? "PRODUCTION" : "LOCAL");
-    await mongoose.connect(uri, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(uri);
     console.log("MongoDB connected");
   } catch (err) {
     console.error("MongoDB connection failed:", err.message);
