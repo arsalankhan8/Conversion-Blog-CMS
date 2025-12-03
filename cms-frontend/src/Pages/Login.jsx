@@ -14,9 +14,15 @@ export default function Login(){
     setLoading(true); setErr("");
     try{
       const res = await api.post("/auth/login", { email, password });
+      console.log("[LOGIN RESPONSE]", res.status, res.data);
       localStorage.setItem("token", res.data.token);
       navigate("/dashboard");
     } catch(err){
+      console.error("[LOGIN ERROR]", {
+        message: err.message,
+        status: err.response?.status,
+        data: err.response?.data
+      });
       setErr(err.response?.data?.message || "Login failed");
     } finally { setLoading(false); }
   };

@@ -45,6 +45,22 @@ app.use("/uploads", express.static(path.join(__dirname, process.env.UPLOAD_DIR |
 app.use("/api/auth", authRoutes);
 app.use("/api/posts", postsRoutes);
 
+// Global error handler to log full errors and return JSON details
+// (helps debug 500s in production behind proxy)
+app.use((err, req, res, next) => {
+  console.error("UNHANDLED ERROR:", {
+    message: err.message,
+    stack: err.stack,
+    path: req.path,
+    body: req.body
+  });
+  res.status(500).json({
+    message: "Internal server error",
+    error: err.message,
+    stack: err.stack
+  });
+});
+
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
