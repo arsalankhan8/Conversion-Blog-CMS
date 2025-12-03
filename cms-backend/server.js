@@ -38,6 +38,7 @@ app.use(cors({
   credentials: true
 }));
 
+
 // serve uploads statically
 app.use("/uploads", express.static(path.join(__dirname, process.env.UPLOAD_DIR || "uploads")));
 
