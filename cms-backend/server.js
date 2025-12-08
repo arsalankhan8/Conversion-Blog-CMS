@@ -30,7 +30,8 @@ const allowedOrigins = [
   "http://127.0.0.1:5173",
   "http://127.0.0.1:5501",
   "https://cms.convrsion.com",
-  "https://convrsion.com"
+  "https://convrsion.com",
+  "https://convrsion.com/"
 ];
 
 app.use(cors({
