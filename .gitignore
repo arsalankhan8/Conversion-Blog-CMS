@@ -21,3 +21,10 @@ Thumbs.db
 /cms-backend/node_modules/
 /cms-frontend/node_modules/
 # /cms-frontend/dist/
+
+node_modules/
+.env
+dist/
+build/
+coverage/
+.DS_Store
